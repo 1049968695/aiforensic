@@ -1,0 +1,71 @@
+# NOTICE —— 第三方组件与数据
+
+本仓库（MIT）**不包含**任何模型权重、数据集或第三方源码。以下组件由使用者自行获取，
+各自遵循其原始许可。本项目只在代码层调用它们。
+
+**如果你的用途涉及商业场景，请先逐项核对下表，尤其注意 TruFor。**
+
+---
+
+## 一、模型与代码
+
+### TruFor（L2 像素级篡改定位）—— 非商业研究许可
+
+- 论文：*TruFor: Leveraging All-Round Clues for Trustworthy Image Forgery Detection and Localization*, CVPR 2023
+- 作者：Fabrizio Guillaro, Davide Cozzolino, Avinash Sudhodanan, Luisa Verdoliva（GRIP-UNINA）
+- 仓库：https://github.com/GRIP-UNINA/TruFor
+- 权重：`trufor.pth.tar`
+- **许可：仅限非商业研究用途。** 本项目的 `aiforensic/trufor.py` 是其推理层的封装，
+  不含其源码与权重；`vendor/TruFor/` 与 `vendor/weights/` 均不进版本库。
+- 用于课程作业、学术论文、内部研究没有问题；做成对外产品或服务需另行取得授权。
+
+### 学习型检测器（L0 融合打分）
+
+以下三个模型分别来自 HuggingFace，**各自的许可以其模型卡为准**，本仓库未做转授权：
+
+| 本仓库代号 | HuggingFace 仓库 | 在本项目中的角色 |
+| :-- | :-- | :-- |
+| `ateeqq` | `Ateeqq/ai-vs-human-image-detector` | SigLIP 图文对比预训练，敏感性最高 |
+| `swin` | `umm-maybe/AI-image-detector` | 层次化 Transformer，对压缩不敏感 |
+| `swinv2` | `haywoodsloan/ai-image-detector-deploy` | 单模型最强（AUC 0.963） |
+
+另外两个模型（`Organika/sdxl-detector`、`Nahrawy/AIorNot`）在评测中用过但**未进入最终融合**，
+见 `docs/RESULTS.md` 的消融记录。
+
+---
+
+## 二、数据集
+
+### CocoGlide
+
+- 来源：TruFor 论文配套评测集（512 张 MS COCO 真实照片 + GLIDE 局部重绘版 + GT 掩码）
+- 用途：篡改检测与定位的定量评测
+- 许可：随 TruFor 项目发布，研究用途；本仓库不分发
+
+### AIArt
+
+- 用途：AI 生成图像的正样本（538 张，覆盖 SD / SDXL / Midjourney 等）
+- 获取方式见 `tools/fetch_aiart.py`
+- 许可：以原始发布方声明为准；本仓库不分发
+
+### 自采样本
+
+- 微信转发图（41 张）、手机直出原图（9 张）
+- 由项目作者自行采集，仅用于误报压力测试，**不含任何个人身份信息**，不随仓库分发
+
+---
+
+## 三、引用
+
+若在论文或报告中引用本工具，请同时引用其依赖的上游工作：
+
+```bibtex
+@inproceedings{guillaro2023trufor,
+  title     = {TruFor: Leveraging All-Round Clues for Trustworthy Image Forgery
+               Detection and Localization},
+  author    = {Guillaro, Fabrizio and Cozzolino, Davide and Sudhodanan, Avinash
+               and Verdoliva, Luisa},
+  booktitle = {IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+  year      = {2023}
+}
+```

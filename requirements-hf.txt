@@ -1,0 +1,18 @@
+# 学习型检测器（L0）专用环境
+#
+# 为什么要单独一个环境：
+#   timm（TruFor 需要）与 transformers 在部分版本组合下装不到同一环境，
+#   实测 torch 2.15 + timm 0.9.16 + transformers 5.x 会冲突。
+#   所以主流程跑在 timm 环境，L0 融合打分通过子进程跑在本环境
+#   （见 aiforensic/pipeline.py 的 HF_CMD 与 aiforensic/fusion.py 的 --serve）。
+#
+# 装好后用环境变量告诉主程序这个解释器在哪：
+#   Windows:  set AIFORENSIC_HF_PY=D:\envs\hf\Scripts\python.exe
+#   Linux:    export AIFORENSIC_HF_PY=/opt/envs/hf/bin/python
+#
+# 不装也能跑：L0 会自动跳过，报告里显示「未启用」，其余三层照常。
+
+torch>=2.0
+transformers>=4.40
+pillow>=10.0
+numpy>=1.26,<3

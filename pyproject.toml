@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aiforensic"
+version = "1.0.0"
+description = "图像取证工具：AI 生成判别与像素级篡改定位"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "秦海田" }]
+keywords = ["image-forensics", "ai-generated-image-detection", "tamper-localization", "trufor"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Image Processing",
+    "Topic :: Security",
+]
+dependencies = [
+    "numpy>=1.26,<3",
+    "opencv-python-headless>=4.8",
+    "pillow>=10.0",
+]
+
+[project.optional-dependencies]
+# TruFor（L2 定位）需要
+trufor = ["torch>=2.0", "timm>=0.9"]
+# 学习型检测器（L0）需要，建议装在独立环境
+hf = ["torch>=2.0", "transformers>=4.40"]
+dev = ["pytest>=7.0"]
+
+[project.scripts]
+aiforensic = "aiforensic.cli:main"
+
+[tool.setuptools]
+packages = ["aiforensic"]
+
+# 说明：阈值标定结果在 configs/ai_fuse.json，随仓库分发。
+# 用 pip 安装时该文件不会被复制进 site-packages，此时程序回退到
+# aiforensic/config.py 里的内置默认值（与标定结果一致），功能不受影响。

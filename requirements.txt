@@ -1,0 +1,7 @@
+# 核心依赖：跑 cli.py 的 L1 统计特征 + L2 TruFor 定位
+# 已在以下版本实测：Python 3.13 / Windows 11
+numpy>=1.26,<3
+opencv-python-headless>=4.8
+pillow>=10.0
+torch>=2.0            # TruFor 推理用，CPU 版即可
+timm>=0.9             # TruFor 的骨干网络依赖
