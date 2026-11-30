@@ -5,3 +5,9 @@ opencv-python-headless>=4.8
 pillow>=10.0
 torch>=2.0            # TruFor 推理用，CPU 版即可
 timm>=0.9             # TruFor 的骨干网络依赖
+yacs>=0.1.8           # TruFor 的配置框架；缺它会被 try_trufor 静默跳过
+tqdm>=4.60            # TruFor 推理进度条
+
+# 可选：只有做演示视频（scripts/make_video.py）才需要
+# imageio-ffmpeg>=0.4  # 自带 ffmpeg 二进制，用于 H.264 编码
+

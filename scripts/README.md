@@ -17,7 +17,20 @@
 | 脚本 | 作用 |
 | :-- | :-- |
 | `make_samples.py` | 造带已知篡改坐标的测试样本（拼接 / 复制-移动 / AI） |
-| `record_demo.py` | 跑一遍真实流程并录制 stdout，供做演示视频 |
+| `record_demo.py` | 跑一遍真实流程，把 stdout 与定位图录到 `runs/demo/` |
+| `make_video.py` | 用上一步的真实产出渲染 1080p 演示视频（PIL 排版 + libx264） |
+
+### 演示视频
+
+```bash
+python scripts/record_demo.py    # 先跑现场：约 2 分钟（三张图各含 TruFor 推理）
+python scripts/make_video.py     # 再出片：runs/demo/aiforensic_demo.mp4
+```
+
+视频里的每一行输出、每一个数字都来自 `record_demo.py` 那次真实运行，
+`make_video.py` 只做排版与动效，不构造数据。重跑上面两条命令即可得到与
+本次一致的结果（TruFor 在 CPU 上确定，数值可复现）。
+
 
 ## 直接运行即可
 

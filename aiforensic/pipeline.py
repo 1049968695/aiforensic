@@ -453,7 +453,11 @@ def try_trufor(rgb):
     """调用 TruFor 做像素级篡改定位。没装/没权重就返回 None，不影响其他信号。"""
     try:
         from .trufor import predict
-    except Exception:
+    except Exception as e:
+        # 导入失败必须说出来。这里曾经是裸 except 直接返回 None，
+        # 结果缺 yacs 时整条 TruFor 静默消失，报告只显示「TruFor=关」，
+        # 看上去像「没启用」而不是「装漏了」，排查了很久。
+        print(f"\n    [TruFor 不可用] 导入失败 {type(e).__name__}: {e}\n    ", end="")
         return None
     try:
         return predict(rgb)
