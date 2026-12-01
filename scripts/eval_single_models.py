@@ -10,7 +10,8 @@ eval_hf.py —— 学习型检测器的外部检验
   glide   AI 局部重绘      -> 本来就难，仅作参考
 
 必须用带 transformers 的解释器：
-  C:/Users/Administrator/.workbuddy/binaries/python/envs/default/Scripts/python.exe
+  <带 transformers 的 Python 解释器>，由环境变量 AIFORENSIC_HF_PY 指定，
+  默认取本机 WorkBuddy 自带的 envs/default（见 aiforensic/config.py）
 """
 
 import os

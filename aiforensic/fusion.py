@@ -16,7 +16,8 @@ fuse_ai.py —— 学习型 AI 检测的融合打分（运行时与评测共用�
   · 三模型（ateeqq+swin+swinv2）实测 93.3% 召回 / AUC 0.981 / 最坏误报 6.7%
 
 注意：本模块需要 transformers，必须用另一套解释器：
-  C:/Users/Administrator/.workbuddy/binaries/python/envs/default/Scripts/python.exe
+  <带 transformers 的 Python 解释器>，由环境变量 AIFORENSIC_HF_PY 指定，
+  默认取本机 WorkBuddy 自带的 envs/default（见 aiforensic/config.py）
 """
 
 import json

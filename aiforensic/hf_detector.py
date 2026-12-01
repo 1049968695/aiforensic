@@ -3,7 +3,8 @@
 hf_ai.py —— 学习型 AI 图检测器（本地加载，不走 HF 缓存）
 
 必须用这个解释器跑（需要 transformers）：
-  C:/Users/Administrator/.workbuddy/binaries/python/envs/default/Scripts/python.exe
+  <带 transformers 的 Python 解释器>，由环境变量 AIFORENSIC_HF_PY 指定，
+  默认取本机 WorkBuddy 自带的 envs/default（见 aiforensic/config.py）
 
 设计要点：
   1. 模型文件已经用 vendor/dl_hf.py 下到 vendor/hf/<repo>/，
