@@ -19,9 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----------------------------------------------------------------------------
-注意：本许可仅覆盖本仓库自有的源代码。
-本仓库不包含、也不分发任何第三方模型权重与数据集，其许可见 NOTICE 文件。
-尤其是 TruFor（L2 定位）为**非商业研究许可**，商用需另行取得授权。
----------------------------------------------------------------------------
