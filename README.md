@@ -94,7 +94,7 @@ python cli.py --info                     # 打印当前生效的全部路径与�
 **为什么 L1 的手工特征只当证据、不当判据。**
 早期用手工特征训分类器，交叉验证 AUC 0.975，但拿手机原图一测 100% 误报、微信真图 97.6% 误报。
 做对照实验才发现：**真图只做一次 LANCZOS 放大，AI 判定率就从 8.3% 跳到 91.7%**——
-模型学的是「上采样痕迹」，不是「AI 生成」。整段过程和复现脚本收在 `legacy/`。
+模型学的是「上采样痕迹」，不是「AI 生成」。整段过程和复现脚本收在 [legacy/](legacy/)。
 
 **为什么 TruFor 不放大输入。**
 把 256 的样本放大到 384 / 512 / 768 再推理，AUC 从 0.760 → 0.748 → 0.673 → 0.522。
@@ -103,6 +103,8 @@ python cli.py --info                     # 打印当前生效的全部路径与�
 **为什么报告只写「疑点等级」。**
 分数衡量的是加工痕迹的强度（上采样、重压缩、降噪抹平均会推高），跟「谁做的」没有必然关系。
 写成「这就是 AI」是拿不出的结论，所以报告把分数、证据、位置、文字依据一起给，让复核者自己判断。
+
+公式与推导见 [docs/METHOD.md](docs/METHOD.md)，全部实验数据与消融见 [docs/RESULTS.md](docs/RESULTS.md)。
 
 ---
 
@@ -174,7 +176,7 @@ set AIFORENSIC_DATA=D:\forensic-data     # Windows
 export AIFORENSIC_DATA=/data/forensic    # Linux / macOS
 ```
 
-获取方式见 `tools/` 下的脚本与 `data/README.md`。
+获取方式见 [tools/](tools/) 下的脚本与 [data/README.md](data/README.md)。
 
 ---
 
@@ -192,13 +194,13 @@ python scripts/eval_fusion.py
 python scripts/eval_trufor_full.py
 ```
 
-评测脚本需要能导入包，`scripts/_bootstrap.py` 已经处理，直接 `python scripts/xxx.py` 即可。
+评测脚本需要能导入包，[scripts/_bootstrap.py](scripts/_bootstrap.py) 已经处理，直接 `python scripts/xxx.py` 即可。
 
 ---
 
 ## 已知边界
 
-完整的说明见 `docs/LIMITS.md`，三条最要紧的：
+完整的说明见 [docs/LIMITS.md](docs/LIMITS.md)，三条最要紧的：
 
 1. **篡改类型覆盖不全。** 能定量评测的只有语义重绘（整块区域被重画）。
    拼接与复制-移动在 L3 有实现，但缺同规模标注样本，没报指标。
@@ -212,10 +214,10 @@ python scripts/eval_trufor_full.py
 
 ## 许可
 
-本仓库自有代码为 MIT（见 `LICENSE`）。
+本仓库自有代码为 MIT（见 [LICENSE](LICENSE)）。
 第三方模型与数据**不随本仓库分发**，各自遵循其原始许可，**其中 TruFor 为非商业研究许可**——
-详见 `NOTICE`。
+详见 [NOTICE](NOTICE)。
 
 ## 引用
 
-用到本工具时请同时引用其上游工作 TruFor（CVPR 2023），BibTeX 见 `NOTICE`。
+用到本工具时请同时引用其上游工作 TruFor（CVPR 2023），BibTeX 见 [NOTICE 第三节](NOTICE#三引用)。
